@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayFreelance — Transparent Cross-Border Payments for Freelancers</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            50: '#F0F4FA', 100: '#DCE5F2', 200: '#B8C9E5', 300: '#8AA5D1',
+            400: '#5C7DB8', 500: '#3D5F9E', 600: '#2A4685', 700: '#1E3470',
+            800: '#152552', 900: '#0A1A3A', 950: '#050F25',
+          },
+          mint: {
+            50: '#ECFDF5', 100: '#D1FAE5', 200: '#A7F3D0', 300: '#6EE7B7',
+            400: '#34D399', 500: '#10B981', 600: '#059669', 700: '#047857',
+            800: '#065F46', 900: '#064E3B',
+          },
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Plus Jakarta Sans', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.4s ease-out; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #F0F4FA; }
+  ::-webkit-scrollbar-thumb { background: #B8C9E5; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8AA5D1; }
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  @keyframes pulse-live {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.95); }
+  }
+  .pulse-live { animation: pulse-live 2s ease-in-out infinite; }
+  .nav-link.active { color: #0A1A3A; background: #F0F4FA; }
+  .nav-link.active svg { color: #10B981; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-enter { animation: slideUp 0.3s ease-out; }
+  .gradient-bg {
+    background: radial-gradient(ellipse at top right, rgba(16,185,129,0.08), transparent 60%),
+                radial-gradient(ellipse at bottom left, rgba(10,26,58,0.06), transparent 60%);
+  }
+</style>
+</head>
+<body class="bg-navy-50 text-navy-900 antialiased">
+
+<!-- =========================== LANDING VIEW =========================== -->
+<div id="view-landing" class="view active">
+  <!-- Nav -->
+  <nav class="bg-white/80 backdrop-blur-md border-b border-navy-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-navy-900 flex items-center justify-center">
+            <svg class="w-5 h-5 text-mint-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7H21V21H13M13 7V21M13 7H3V21H13V7Z"/>
+            </svg>
+          </div>
+          <span class="font-display font-bold text-xl text-navy-900">PayFreelance</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-navy-600">
+          <a href="#features" class="hover:text-navy-900 transition">Features</a>
+          <a href="#calculator" class="hover:text-navy-900 transition">Calculator</a>
+          <a href="#features" class="hover:text-navy-900 transition">Pricing</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="showView('onboarding')" class="hidden sm:block text-sm font-medium text-navy-700 hover:text-navy-900">Sign in</button>
+          <button onclick="showView('onboarding')" class="text-sm font-semibold bg-mint-500 hover:bg-mint-600 text-white px-4 py-2 rounded-lg transition shadow-sm shadow-mint-500/20">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden gradient-bg">
+    <div class="absolute top-0 right-0 w-1/2 h-full opacity-60 pointer-events-none">
+      <div class="absolute top-20 right-10 w-72 h-72 bg-mint-200 rounded-full blur-3xl"></div>
+      <div class="absolute top-60 right-40 w-96 h-96 bg-navy-200 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-mint-50 text-mint-700 px-3 py-1.5 rounded-full text-xs font-medium mb-6 border border-mint-200">
+            <span class="w-2 h-2 bg-mint-500 rounded-full pulse-live"></span>
+            Trusted by 12,000+ Indian freelancers
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy-900 leading-[1.1] tracking-tight">
+            Transparent <span class="text-mint-600">international payments</span> for freelancers.
+          </h1>
+          <p class="mt-6 text-lg text-navy-600 max-w-lg leading-relaxed">
+            Real exchange rates. 1.5% flat fee. No hidden charges. Get paid in USD, receive INR in your bank — with automated FIRC for tax compliance.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <button onclick="showView('onboarding')" class="bg-mint-500 hover:bg-mint-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-mint-500/25 transition flex items-center gap-2">
+              Get Started Free
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+            <a href="#calculator" class="text-navy-700 font-medium hover:text-navy-900 flex items-center gap-2">
+              Try the calculator
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+            </a>
+          </div>
+          <div class="mt-12 grid grid-cols-3 gap-6 pt-8 border-t border-navy-100">
+            <div>
+              <div class="text-2xl font-bold text-navy-900 font-display">$50M+</div>
+              <div class="text-xs text-navy-500 mt-1">Processed</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-navy-900 font-display">1.5%</div>
+              <div class="text-xs text-navy-500 mt-1">Flat fee</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-navy-900 font-display">24h</div>
+              <div class="text-xs text-navy-500 mt-1">Avg. settlement</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator Card -->
+        <div id="calculator" class="bg-white rounded-2xl shadow-2xl shadow-navy-900/10 border border-navy-100 p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="font-display font-bold text-xl text-navy-900">Fee Calculator</h3>
+              <p class="text-sm text-navy-500 mt-1">See exactly what you'll receive</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs font-medium text-mint-700 bg-mint-50 px-2.5 py-1 rounded-full border border-mint-200">
+              <span class="w-1.5 h-1.5 bg-mint-500 rounded-full pulse-live"></span>
+              Live rate
+            </div>
+          </div>
+          <label class="block text-sm font-medium text-navy-700 mb-2">Invoice Amount (USD)</label>
+          <div class="relative mb-6">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-navy-400 font-medium text-lg">$</span>
+            <input type="number" id="calc-input" value="1000" min="0" 
+              class="w-full pl-10 pr-4 py-4 text-2xl font-bold text-navy-900 bg-navy-50 border-2 border-transparent focus:border-mint-500 focus:bg-white rounded-xl outline-none transition">
+          </div>
+          <div class="space-y-3 py-4 border-y border-navy-100">
+            <div class="flex justify-between text-sm">
+              <span class="text-navy-600">Invoice amount</span>
+              <span class="font-medium text-navy-900" id="calc-gross">$1,000.00</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-navy-600">PayFreelance fee (1.5%)</span>
+              <span class="font-medium text-red-500" id="calc-fee">-$15.00</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-navy-600">You receive (USD)</span>
+              <span class="font-medium text-navy-900" id="calc-net">$985.00</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-navy-600">Exchange rate</span>
+              <span class="font-medium text-navy-900" id="calc-rate">1 USD = 83.00 INR</span>
+            </div>
+          </div>
+          <div class="mt-6 bg-gradient-to-br from-navy-900 to-navy-800 rounded-xl p-5 text-white">
+            <div class="text-sm text-navy-200 mb-1">You receive in INR</div>
+            <div class="text-3xl font-bold font-display" id="calc-final">₹81,755.00</div>
+            <div class="text-xs text-mint-300 mt-2 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              No hidden bank charges
+            </div>
+          </div>
+          <button onclick="showView('onboarding')" class="w-full mt-6 bg-mint-500 hover:bg-mint-600 text-white font-semibold py-3.5 rounded-xl transition shadow-sm shadow-mint-500/20">
+            Start receiving payments
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="bg-white py-16 lg:py-24 border-t border-navy-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900">Built for the way Indian freelancers work</h2>
+        <p class="mt-4 text-navy-600">Stop losing 6-8% to traditional banks and PayPal. Get the real exchange rate, every time.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-navy-50 rounded-2xl p-6 border border-navy-100 hover:shadow-lg hover:shadow-navy-900/5 transition">
+          <div class="w-12 h-12 bg-mint-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-mint-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Real exchange rates</h3>
+          <p class="mt-2 text-sm text-navy-600 leading-relaxed">Mid-market rates with a transparent 1.5% flat fee. No spread markups, no surprises.</p>
+        </div>
+        <div class="bg-navy-50 rounded-2xl p-6 border border-navy-100 hover:shadow-lg hover:shadow-navy-900/5 transition">
+          <div class="w-12 h-12 bg-mint-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-mint-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Auto FIRC generation</h3>
+          <p class="mt-2 text-sm text-navy-600 leading-relaxed">Foreign Inward Remittance Certificates auto-generated for every payment. Stay RBI-compliant, effortlessly.</p>
+        </div>
+        <div class="bg-navy-50 rounded-2xl p-6 border border-navy-100 hover:shadow-lg hover:shadow-navy-900/5 transition">
+          <div class="w-12 h-12 bg-mint-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-mint-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Fast settlement</h3>
+          <p class="mt-2 text-sm text-navy-600 leading-relaxed">Funds land in your Indian bank account within 24 hours. Withdraw anytime with zero network fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer CTA -->
+  <section class="bg-navy-900 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ready to get paid what you're owed?</h2>
+      <p class="mt-4 text-navy-200">Join thousands of Indian freelancers keeping more of their international earnings.</p>
+      <button onclick="showView('onboarding')" class="mt-8 bg-mint-500 hover:bg-mint-400 text-navy-950 font-semibold px-8 py-4 rounded-xl shadow-lg shadow-mint-500/25 transition inline-flex items-center gap-2">
+        Get Started Free
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+      <p class="mt-4 text-xs text-navy-300">No credit card required • Setup in 5 minutes</p>
+    </div>
+  </section>
+</div>
+
+<!-- =========================== ONBOARDING VIEW =========================== -->
+<div id="view-onboarding" class="view min-h-screen bg-gradient-to-br from-navy-50 via-white to-mint-50">
+  <div class="min-h-screen flex flex-col">
+    <div class="p-4">
+      <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <button onclick="showView('landing')" class="flex items-center gap-2 text-navy-700 hover:text-navy-900">
+          <div class="w-9 h-9 rounded-lg bg-navy-900 flex items-center justify-center">
+            <svg class="w-5 h-5 text-mint-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7H21V21H13M13 7V21M13 7H3V21H13V7Z"/></svg>
+          </div>
+          <span class="font-display font-bold text-xl text-navy-900">PayFreelance</span>
+        </button>
+        <button onclick="showView('landing')" class="text-sm text-navy-600 hover:text-navy-900 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Back to home
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 flex items-center justify-center p-4">
+      <div class="w-full max-w-md">
+        <!-- Progress -->
+        <div class="flex items-center justify-between mb-8 px-2">
+          <div class="flex items-center gap-2">
+            <div id="step-dot-1" class="w-8 h-8 rounded-full bg-mint-500 text-white flex items-center justify-center text-sm font-semibold transition">1</div>
+            <span class="text-xs font-medium text-navy-900 hidden sm:inline">Account</span>
+          </div>
+          <div id="step-bar-1" class="flex-1 h-0.5 bg-mint-500 mx-2 transition"></div>
+          <div class="flex items-center gap-2">
+            <div id="step-dot-2" class="w-8 h-8 rounded-full bg-navy-200 text-navy-500 flex items-center justify-center text-sm font-semibold transition">2</div>
+            <span class="text-xs font-medium text-navy-400 hidden sm:inline">Compliance</span>
+          </div>
+          <div id="step-bar-2" class="flex-1 h-0.5 bg-navy-200 mx-2 transition"></div>
+          <div class="flex items-center gap-2">
+            <div id="step-dot-3" class="w-8 h-8 rounded-full bg-navy-200 text-navy-500 flex items-center justify-center text-sm font-semibold transition">3</div>
+            <span class="text-xs font-medium text-navy-400 hidden sm:inline">Bank</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl shadow-navy-900/5 border border-navy-100 p-6 sm:p-8">
+
+          <!-- Step 1: Sign Up -->
+          <div id="onboard-step-1" class="tab-content active">
+            <h2 class="font-display text-2xl font-bold text-navy-900">Create your account</h2>
+            <p class="text-sm text-navy-500 mt-1">Start receiving international payments in minutes.</p>
+            <button class="w-full mt-6 border border-navy-200 hover:border-navy-300 hover:bg-navy-50 text-navy-700 font-medium py-3 rounded-xl transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Continue with Google
+            </button>
+            <div class="flex items-center gap-3 my-6">
+              <div class="flex-1 h-px bg-navy-100"></div>
+              <span class="text-xs text-navy-400 uppercase tracking-wide">or</span>
+              <div class="flex-1 h-px bg-navy-100"></div>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-1.5">Email address</label>
+                <input type="email" value="ravi.kishan@email.com" class="w-full px-4 py-3 bg-navy-50 border-2 border-transparent focus:border-mint-500 focus:bg-white rounded-xl outline-none transition text-navy-900">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-1.5">Password</label>
+                <input type="password" value="password" class="w-full px-<input type="password" value="password123" class="w-full px-4 py-3 bg-navy-50 border-2 border-transparent focus:border-mint-500 focus:bg-white rounded-xl outline-none transition text-navy-900">
+              </div>
+            </div>
+            <button onclick="nextStep(2)" class="w-full mt-8 bg-navy-900 hover:bg-navy-800 text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-navy-900/20">
+              Create Account
+            </button>
+          </div>
+
+          <div id="onboard-step-2" class="tab-content">
+            <h2 class="font-display text-2xl font-bold text-navy-900">Where are you based?</h2>
+            <p class="text-sm text-navy-500 mt-1 mb-6">We need this to ensure your account meets local financial regulations.</p>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-1.5">Country of Residence</label>
+                <select class="w-full px-4 py-3 bg-navy-50 border-2 border-transparent focus:border-mint-500 focus:bg-white rounded-xl outline-none transition text-navy-900 appearance-none">
+                  <option>India</option>
+                  <option>Argentina</option>
+                  <option>Brazil</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-1.5">Primary Currency</label>
+                <div class="w-full px-4 py-3 bg-navy-100 text-navy-500 rounded-xl flex items-center justify-between cursor-not-allowed">
+                  <span>INR - Indian Rupee</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <p class="text-xs text-navy-400 mt-2">Locked based on country selection. This determines your compliance and tax documents.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 mt-8">
+              <button onclick="nextStep(1)" class="px-6 py-3.5 bg-navy-50 text-navy-700 font-semibold rounded-xl hover:bg-navy-100 transition">Back</button>
+              <button onclick="nextStep(3)" class="flex-1 bg-navy-900 hover:bg-navy-800 text-white font-semibold py-3.5 rounded-xl transition">Continue</button>
+            </div>
+          </div>
+
+          <div id="onboard-step-3" class="tab-content">
+            <h2 class="font-display text-2xl font-bold text-navy-900">Link Bank Account</h2>
+            <p class="text-sm text-navy-500 mt-1 mb-6">Where should we send your money?</p>
+            <div class="space-y-4">
+              <div class="p-4 border-2 border-mint-500 bg-mint-50 rounded-xl relative">
+                <div class="absolute top-4 right-4 w-5 h-5 bg-mint-500 rounded-full flex items-center justify-center">
+                  <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div class="font-medium text-navy-900">HDFC Bank ****4521</div>
+                <div class="text-xs text-navy-500 mt-1">IFSC: HDFC0001245 • Savings</div>
+                <div class="mt-3 inline-block bg-white text-mint-700 text-xs font-semibold px-2 py-1 rounded border border-mint-200">Default for withdrawals</div>
+              </div>
+              <button class="w-full py-4 border-2 border-dashed border-navy-200 text-navy-600 rounded-xl font-medium hover:border-navy-400 hover:text-navy-900 transition flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                Add New Account
+              </button>
+            </div>
+            <div class="flex gap-3 mt-8">
+              <button onclick="nextStep(2)" class="px-6 py-3.5 bg-navy-50 text-navy-700 font-semibold rounded-xl hover:bg-navy-100 transition">Back</button>
+              <button onclick="showView('app')" class="flex-1 bg-mint-500 hover:bg-mint-600 text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-mint-500/25">Go to Dashboard</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="view-app" class="view min-h-screen bg-navy-50">
+  <header class="bg-white border-b border-navy-100 sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded bg-navy-900 flex items-center justify-center">
+          <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7H21V21H13M13 7V21M13 7H3V21H13V7Z"/></svg>
+        </div>
+        <span class="font-display font-bold text-lg text-navy-900">PayFreelance</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-navy-100 flex items-center justify-center text-navy-700 font-bold text-sm">R</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-4 py-8 grid md:grid-cols-[240px_1fr] gap-8">
+    
+    <aside class="hidden md:block">
+      <nav class="space-y-1">
+        <button onclick="switchAppTab('dashboard')" id="nav-dashboard" class="nav-link active w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition">
+          <svg class="w-5 h-5 text-navy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Dashboard
+        </button>
+        <button onclick="switchAppTab('documents')" id="nav-documents" class="nav-link w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-navy-600 hover:bg-navy-50 rounded-xl transition">
+          <svg class="w-5 h-5 text-navy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Tax Documents
+        </button>
+      </nav>
+    </aside>
+
+    <main>
+      
+      <div id="app-dashboard" class="tab-content active">
+        <h1 class="text-2xl font-bold font-display text-navy-900 mb-6">Overview</h1>
+        
+        <div class="bg-navy-900 rounded-2xl p-6 text-white mb-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-mint-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20"></div>
+          <div class="relative z-10">
+            <div class="text-navy-200 text-sm font-medium mb-1">Available to Withdraw</div>
+            <div class="text-4xl font-display font-bold">₹82,500.00</div>
+            <div class="mt-6 flex gap-3">
+              <button class="bg-mint-500 hover:bg-mint-400 text-navy-950 font-semibold px-6 py-2.5 rounded-lg transition text-sm">Withdraw Now</button>
+              <button class="bg-navy-800 hover:bg-navy-700 text-white font-medium px-6 py-2.5 rounded-lg transition text-sm">Create Invoice</button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="text-lg font-bold font-display text-navy-900 mb-4">Recent Transactions</h2>
+        <div class="space-y-4">
+          <div class="bg-white rounded-xl p-5 border border-navy-100 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-mint-100 text-mint-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-navy-900">Payment from TechNexus Inc.</div>
+                <div class="text-xs text-navy-500">Oct 25, 2023 • ID: #PF-984210</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-mint-600">+ ₹82,500.00</div>
+              <div class="text-xs text-navy-400">Converted from $1,000.00</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 border border-navy-100 flex flex-col sm:flex-row sm:items-center justify-between shadow-sm gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-navy-100 text-navy-500 flex items-center justify-center">
+                <svg class="w-5 h-5 pulse-live" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-navy-900">Payment from Global Design LLC</div>
+                <div class="text-xs text-navy-500">Processing • Est. Arrival: Thursday 2:00 PM</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-navy-900">Est. ₹3,73,500.00</div>
+              <div class="text-xs text-navy-400">$4,500.00 USD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="app-documents" class="tab-content">
+        <div class="flex justify-between items-center mb-6">
+          <h1 class="text-2xl font-bold font-display text-navy-900">Tax Documents</h1>
+          <span class="bg-navy-900 text-white text-xs font-semibold px-3 py-1 rounded-full">Auto-Compliance Active</span>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl p-5 border border-navy-100 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+              <div class="w-10 h-10 rounded bg-navy-50 flex items-center justify-center">
+                <svg class="w-5 h-5 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <span class="text-xs font-medium text-mint-700 bg-mint-50 px-2 py-1 rounded border border-mint-200">Ready</span>
+            </div>
+            <h3 class="font-bold text-navy-900">FIRA - Oct 2023</h3>
+            <p class="text-xs text-navy-500 mt-1 mb-4">Foreign Inward Remittance Advice</p>
+            <button class="w-full py-2 bg-navy-900 text-white text-sm font-medium rounded-lg hover:bg-navy-800 transition">Download PDF</button>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 border border-navy-100 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+              <div class="w-10 h-10 rounded bg-navy-50 flex items-center justify-center">
+                <svg class="w-5 h-5 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <span class="text-xs font-medium text-mint-700 bg-mint-50 px-2 py-1 rounded border border-mint-200">Ready</span>
+            </div>
+            <h3 class="font-bold text-navy-900">FIRC - Oct 2023</h3>
+            <p class="text-xs text-navy-500 mt-1 mb-4">Foreign Inward Remittance Certificate</p>
+            <button class="w-full py-2 bg-navy-900 text-white text-sm font-medium rounded-lg hover:bg-navy-800 transition">Download PDF</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  
+  <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-navy-100 flex justify-around p-3 z-40">
+    <button onclick="switchAppTab('dashboard')" class="flex flex-col items-center gap-1 text-mint-600">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      <span class="text-[10px] font-medium">Home</span>
+    </button>
+    <button onclick="switchAppTab('documents')" class="flex flex-col items-center gap-1 text-navy-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      <span class="text-[10px] font-medium">Docs</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Setup View Switching (Landing -> Onboarding -> App)
+  function showView(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + viewId).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // Setup Onboarding Steps
+  function nextStep(stepNumber) {
+    // Update Content
+    document.querySelectorAll('[id^="onboard-step-"]').forEach(el => el.classList.remove('active'));
+    document.getElementById('onboard-step-' + stepNumber).classList.add('active');
+    
+    // Update Progress UI
+    for(let i=1; i<=3; i++) {
+      const dot = document.getElementById('step-dot-' + i);
+      const bar = document.getElementById('step-bar-' + i);
+      
+      if(i < stepNumber) {
+        dot.className = "w-8 h-8 rounded-full bg-mint-500 text-white flex items-center justify-center text-sm font-semibold transition";
+        if(bar) bar.className = "flex-1 h-0.5 bg-mint-500 mx-2 transition";
+      } else if(i === stepNumber) {
+        dot.className = "w-8 h-8 rounded-full bg-mint-500 text-white flex items-center justify-center text-sm font-semibold transition ring-4 ring-mint-100";
+        if(bar) bar.className = "flex-1 h-0.5 bg-navy-200 mx-2 transition";
+      } else {
+        dot.className = "w-8 h-8 rounded-full bg-navy-200 text-navy-500 flex items-center justify-center text-sm font-semibold transition";
+        if(bar) bar.className = "flex-1 h-0.5 bg-navy-200 mx-2 transition";
+      }
+    }
+  }
+
+  // Setup App Tabs
+  function switchAppTab(tabId) {
+    // Hide all tabs
+    document.getElementById('app-dashboard').classList.remove('active');
+    document.getElementById('app-documents').classList.remove('active');
+    
+    // Show selected
+    document.getElementById('app-' + tabId).classList.add('active');
+    
+    // Update Desktop Nav styles
+    document.getElementById('nav-dashboard').className = "nav-link w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-navy-600 hover:bg-navy-50 rounded-xl transition";
+    document.getElementById('nav-documents').className = "nav-link w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-navy-600 hover:bg-navy-50 rounded-xl transition";
+    
+    document.getElementById('nav-' + tabId).classList.add('active');
+    document.getElementById('nav-' + tabId).classList.remove('text-navy-600', 'hover:bg-navy-50');
+  }
+
+  // Calculator Logic
+  const calcInput = document.getElementById('calc-input');
+  const calcGross = document.getElementById('calc-gross');
+  const calcFee = document.getElementById('calc-fee');
+  const calcNet = document.getElementById('calc-net');
+  const calcFinal = document.getElementById('calc-final');
+  
+  const EXCHANGE_RATE = 83.00;
+  const FEE_PERCENT = 0.015; // 1.5%
+
+  function formatCurrency(amount, currency = 'USD') {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
+    }).format(amount);
+  }
+
+  function updateCalculator() {
+    let amount = parseFloat(calcInput.value) || 0;
+    let fee = amount * FEE_PERCENT;
+    let net = amount - fee;
+    let inr = net * EXCHANGE_RATE;
+
+    calcGross.textContent = formatCurrency(amount);
+    calcFee.textContent = "-" + formatCurrency(fee);
+    calcNet.textContent = formatCurrency(net);
+    calcFinal.textContent = formatCurrency(inr, 'INR');
+  }
+
+  calcInput.addEventListener('input', updateCalculator);
+  
+  // Init calculator on load
+  updateCalculator();
+
+</script>
+</body>
+</html>
